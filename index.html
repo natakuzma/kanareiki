@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Календарь кормления канареек</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 class="header__title">🐦 Календарь кормления канареек</h1>
+      <p class="header__description">
+        Получите подробные рекомендации по кормлению канареек для любого месяца года, рецепты зерновых и яичных смесей.
+        Советы учитывают возраст птицы и сезонные особенности.
+      </p>
+    </header>
+
+    <nav class="main-navigation" aria-label="Основная навигация">
+      <button class="nav-tab nav-tab--active" data-tab="calendar">📅 Календарь по месяцам</button>
+      <button class="nav-tab" data-tab="recipes">🌾 Рецепты зерновых смесей</button>
+      <button class="nav-tab" data-tab="egg-recipes">🥚 Рецепты яичных смесей</button>
+    </nav>
+
+    <main class="main">
+      <!-- Календарь по месяцам -->
+      <section class="tab-content tab-content--active" id="calendarTab" aria-labelledby="calendarTabLabel">
+        <div class="search-section" id="searchSection">
+          <div class="card search-card">
+            <div class="card__body">
+              <div class="form-group">
+                <label for="monthInput" class="form-label" id="calendarTabLabel">Выберите месяц для получения рекомендаций</label>
+                <input
+                  type="text"
+                  id="monthInput"
+                  class="form-control"
+                  placeholder="Введите название месяца (например: январь)"
+                  autocomplete="off"
+                  aria-autocomplete="list"
+                  aria-controls="suggestions"
+                />
+                <div class="suggestions" id="suggestions" role="listbox"></div>
+              </div>
+              <div class="button-group">
+                <button type="button" class="btn btn--primary" id="searchBtn">🔍 Получить рекомендации</button>
+                <button type="button" class="btn btn--outline" id="clearBtn">🗑️ Очистить</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-section hidden" id="resultsSection">
+          <div class="results-header">
+            <h2 id="monthTitle"></h2>
+            <p id="periodDescription"></p>
+            <button type="button" class="btn btn--outline btn--sm" id="backBtn">← Выбрать другой месяц</button>
+          </div>
+
+          <div class="recommendations-grid">
+            <div class="card recommendation-card">
+              <div class="card-header">
+                <h3>🌾 Основной рацион</h3>
+              </div>
+              <div class="card-body">
+                <div class="recommendation-item">
+                  <strong>Зерносмесь:</strong>
+                  <p id="grainMix"></p>
+                </div>
+                <div class="recommendation-item">
+                  <strong>Частота кормления:</strong>
+                  <p id="frequency"></p>
+                </div>
+                <div class="recommendation-item">
+                  <strong>Дополнительно:</strong>
+                  <p id="additional"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card recommendation-card">
+              <div class="card-header">
+                <h3>🥬 Мягкие корма</h3>
+              </div>
+              <div class="card-body">
+                <div class="recommendation-item">
+                  <strong>Яичная смесь:</strong>
+                  <p id="eggMix"></p>
+                </div>
+                <div class="recommendation-item">
+                  <strong>Зелень:</strong>
+                  <p id="greens"></p>
+                </div>
+                <div class="recommendation-item">
+                  <strong>Фрукты:</strong>
+                  <p id="fruits"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card recommendation-card">
+              <div class="card-header">
+                <h3>💊 Витамины и питье</h3>
+              </div>
+              <div class="card-body">
+                <div class="recommendation-item">
+                  <strong>Витамины:</strong>
+                  <p id="vitamins"></p>
+                </div>
+                <div class="recommendation-item">
+                  <strong>Питье:</strong>
+                  <p id="water"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card age-groups-card">
+              <div class="card-header">
+                <h3>🐣 Рекомендации по возрастам</h3>
+              </div>
+              <div class="card-body">
+                <div class="age-group">
+                  <div class="age-header"><span class="age-icon">🐣</span><strong>Птенцы (до 2 месяцев)</strong></div>
+                  <p id="forChicks"></p>
+                </div>
+                <div class="age-group">
+                  <div class="age-header"><span class="age-icon">🐦</span><strong>Молодые птицы (2-12 месяцев)</strong></div>
+                  <p id="forYoung"></p>
+                </div>
+                <div class="age-group">
+                  <div class="age-header"><span class="age-icon">🦅</span><strong>Взрослые птицы (1-7 лет)</strong></div>
+                  <p id="forAdult"></p>
+                </div>
+                <div class="age-group">
+                  <div class="age-header"><span class="age-icon">🦜</span><strong>Пожилые птицы (7+ лет)</strong></div>
+                  <p id="forElderly"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="error-section hidden" id="errorSection">
+          <div class="card error-card">
+            <div class="card__body">
+              <div class="error-content">
+                <div class="error-icon">⚠️</div>
+                <h3>Месяц не найден</h3>
+                <p>Пожалуйста, введите название месяца на русском языке (например: январь, февраль, март и т.д.)</p>
+                <button type="button" class="btn btn--outline" id="tryAgainBtn">Попробовать снова</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Рецепты зерновых смесей -->
+      <section class="tab-content" id="recipesTab" aria-labelledby="recipesTabLabel">
+        <div class="recipes-header">
+          <h2 id="recipesTabLabel">🌾 Рецепты зерновых смесей для самостоятельного приготовления</h2>
+          <p>Обновлённые составы зерновых смесей с процентным соотношением компонентов для разных периодов жизни канареек</p>
+          <div class="recipes-actions">
+            <div class="legend">
+              <span class="badge badge--updated" title="Процент изменён">⚠️ обновлено</span>
+              <span class="badge badge--new" title="Новый компонент">🆕 добавлено</span>
+            </div>
+            <button type="button" class="btn btn--primary" id="downloadCsvBtn">⬇️ Скачать CSV</button>
+          </div>
+        </div>
+
+        <div class="recipes-grid">
+          <article class="recipe-card card" data-recipe="период_отдыха">
+            <div class="card-header recipe-header">
+              <h3>🍂 Период отдыха (осень-зима) <span class="badge badge--updated ml-8">обновлено</span></h3>
+              <div class="recipe-controls">
+                <div class="recipe-switcher">
+                  <button class="weight-btn weight-btn--active" data-weight="100g">100г</button>
+                  <button class="weight-btn" data-weight="1kg">1кг</button>
+                </div>
+                <button class="copy-btn btn btn--outline btn--sm" title="Скопировать рецепт">📋 Копировать</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="recipe-table-container">
+                <table class="recipe-table">
+                  <thead>
+                    <tr>
+                      <th>Ингредиент</th>
+                      <th>%</th>
+                      <th class="weight-column">Граммы</th>
+                      <th>Назначение</th>
+                    </tr>
+                  </thead>
+                  <tbody class="recipe-ingredients"></tbody>
+                </table>
+              </div>
+              <div class="nutrition-info">
+                <div class="nutrition-header">
+                  <h4>💡 Питательность <span class="badge badge--updated">обновлено</span></h4>
+                </div>
+                <div class="nutrition-grid"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="recipe-card card" data-recipe="подготовка_размножение">
+            <div class="card-header recipe-header">
+              <h3>🌸 Подготовка к размножению (поздняя зима — начало весны) <span class="badge badge--updated ml-8">обновлено</span></h3>
+              <div class="recipe-controls">
+                <div class="recipe-switcher">
+                  <button class="weight-btn weight-btn--active" data-weight="100g">100г</button>
+                  <button class="weight-btn" data-weight="1kg">1кг</button>
+                </div>
+                <button class="copy-btn btn btn--outline btn--sm" title="Скопировать рецепт">📋 Копировать</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="recipe-table-container">
+                <table class="recipe-table">
+                  <thead>
+                    <tr>
+                      <th>Ингредиент</th>
+                      <th>%</th>
+                      <th class="weight-column">Граммы</th>
+                      <th>Назначение</th>
+                    </tr>
+                  </thead>
+                  <tbody class="recipe-ingredients"></tbody>
+                </table>
+              </div>
+              <div class="nutrition-info">
+                <div class="nutrition-header">
+                  <h4>💡 Питательность <span class="badge badge--updated">обновлено</span></h4>
+                </div>
+                <div class="nutrition-grid"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="recipe-card card" data-recipe="размножение">
+            <div class="card-header recipe-header">
+              <h3>🌱 Период размножения (весна-лето) <span class="badge badge--updated ml-8">обновлено</span></h3>
+              <div class="recipe-controls">
+                <div class="recipe-switcher">
+                  <button class="weight-btn weight-btn--active" data-weight="100g">100г</button>
+                  <button class="weight-btn" data-weight="1kg">1кг</button>
+                </div>
+                <button class="copy-btn btn btn--outline btn--sm" title="Скопировать рецепт">📋 Копировать</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="recipe-table-container">
+                <table class="recipe-table">
+                  <thead>
+                    <tr>
+                      <th>Ингредиент</th>
+                      <th>%</th>
+                      <th class="weight-column">Граммы</th>
+                      <th>Назначение</th>
+                    </tr>
+                  </thead>
+                  <tbody class="recipe-ingredients"></tbody>
+                </table>
+              </div>
+              <div class="nutrition-info">
+                <div class="nutrition-header">
+                  <h4>💡 Питательность <span class="badge badge--updated">обновлено</span></h4>
+                </div>
+                <div class="nutrition-grid"></div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <aside class="card science-card">
+          <div class="card__body">
+            <h3>🧪 Научное обоснование изменений</h3>
+            <ul class="science-list">
+              <li>Канареечное семя доведено до 65% — стабильная усвояемая основа рациона.</li>
+              <li>Рапс увеличен до 12–16% — источник ненасыщенных жирных кислот и энергии.</li>
+              <li>Нуг скорректирован до 6–10% — балансируем долю жирных семян.</li>
+              <li>Добавлен очищенный овёс — легкоусвояемая энергия и поддержка ЖКТ.</li>
+            </ul>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Рецепты яичных смесей -->
+      <section class="tab-content" id="eggRecipesTab" aria-labelledby="eggRecipesTabLabel">
+        <div class="egg-recipes-header">
+          <h2 id="eggRecipesTabLabel">🥚 Рецепты яичных смесей (мягкий корм)</h2>
+          <p>Подробные рецепты приготовления питательных яичных смесей для разных периодов жизни канареек</p>
+        </div>
+
+        <div class="egg-recipes-grid">
+          <article class="egg-recipe-card card" data-egg-recipe="recipe_1">
+            <div class="card-header egg-recipe-header">
+              <h3>🍳 Классический egg food</h3>
+              <div class="egg-recipe-controls">
+                <span class="recipe-purpose">Универсальный мягкий корм для всех периодов</span>
+                <button class="copy-egg-btn btn btn--outline btn--sm" title="Скопировать рецепт">📋 Копировать</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="egg-recipe-content">
+                <div class="ingredients-section">
+                  <h4>🛒 Ингредиенты</h4>
+                  <ul class="ingredients-list"></ul>
+                </div>
+                <div class="preparation-section">
+                  <h4>👨‍🍳 Приготовление</h4>
+                  <ol class="preparation-steps"></ol>
+                </div>
+                <div class="usage-info">
+                  <div class="usage-item">
+                    <strong>Применение:</strong>
+                    <p class="usage-text"></p>
+                  </div>
+                  <div class="usage-item">
+                    <strong>Особенности:</strong>
+                    <p class="features-text"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="egg-recipe-card card" data-egg-recipe="recipe_2">
+            <div class="card-header egg-recipe-header">
+              <h3>💪 Протеиновый корм для размножения</h3>
+              <div class="egg-recipe-controls">
+                <span class="recipe-purpose">Высокобелковый корм для периода размножения</span>
+                <button class="copy-egg-btn btn btn--outline btn--sm" title="Скопировать рецепт">📋 Копировать</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="egg-recipe-content">
+                <div class="ingredients-section">
+                  <h4>🛒 Ингредиенты</h4>
+                  <ul class="ingredients-list"></ul>
+                </div>
+                <div class="preparation-section">
+                  <h4>👨‍🍳 Приготовление</h4>
+                  <ol class="preparation-steps"></ol>
+                </div>
+                <div class="usage-info">
+                  <div class="usage-item">
+                    <strong>Применение:</strong>
+                    <p class="usage-text"></p>
+                  </div>
+                  <div class="usage-item">
+                    <strong>Особенности:</strong>
+                    <p class="features-text"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="egg-recipe-card card" data-egg-recipe="recipe_3">
+            <div class="card-header egg-recipe-header">
+              <h3>⚡ Быстрый универсальный egg food</h3>
+              <div class="egg-recipe-controls">
+                <span class="recipe-purpose">Простой в приготовлении корм для ежедневного использования</span>
+                <button class="copy-egg-btn btn btn--outline btn--sm" title="Скопировать рецепт">📋 Копировать</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="egg-recipe-content">
+                <div class="ingredients-section">
+                  <h4>🛒 Ингредиенты</h4>
+                  <ul class="ingredients-list"></ul>
+                </div>
+                <div class="preparation-section">
+                  <h4>👨‍🍳 Приготовление</h4>
+                  <ol class="preparation-steps"></ol>
+                </div>
+                <div class="usage-info">
+                  <div class="usage-item">
+                    <strong>Применение:</strong>
+                    <p class="usage-text"></p>
+                  </div>
+                  <div class="usage-item">
+                    <strong>Особенности:</strong>
+                    <p class="features-text"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="supplementary-info">
+          <div class="info-grid">
+            <article class="card info-card">
+              <div class="card-header">
+                <h3>💊 Витамины и добавки по периодам</h3>
+              </div>
+              <div class="card-body">
+                <div class="vitamin-periods">
+                  <div class="vitamin-period">
+                    <h4>🌱 Период размножения</h4>
+                    <ul>
+                      <li><strong>Витамин E:</strong> 2-3 капли в неделю в корм - поддержка репродуктивной функции</li>
+                      <li><strong>Кальций:</strong> Постоянно в доступе - для формирования скорлупы яиц</li>
+                      <li><strong>Витамины группы B:</strong> 1-2 раза в неделю - для развития эмбрионов</li>
+                    </ul>
+                  </div>
+                  <div class="vitamin-period">
+                    <h4>🐣 Выкармливание птенцов</h4>
+                    <ul>
+                      <li><strong>Протеин:</strong> Увеличить долю яичного корма до 40-50% рациона</li>
+                      <li><strong>Пробиотики:</strong> Для укрепления пищеварения у птенцов</li>
+                      <li><strong>Омега-3:</strong> Льняное масло - 1-2 капли в яичную смесь</li>
+                    </ul>
+                  </div>
+                  <div class="vitamin-period">
+                    <h4>🍂 Период отдыха</h4>
+                    <ul>
+                      <li><strong>Мультивитамины:</strong> 1 раз в неделю - общая поддержка организма</li>
+                      <li><strong>Витамин A:</strong> Через морковь и зелень - для иммунитета</li>
+                      <li><strong>Минералы:</strong> Специальные блоки или растворы в воде</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="card info-card">
+              <div class="card-header">
+                <h3>📋 Практические советы</h3>
+              </div>
+              <div class="card-body">
+                <div class="practical-tips">
+                  <div class="tip-section">
+                    <h4>🥶 Хранение яичных смесей</h4>
+                    <ul>
+                      <li>Готовую смесь хранить в холодильнике не более 2-3 дней</li>
+                      <li>Перед подачей довести до комнатной температуры</li>
+                      <li>Убирать остатки корма через 4-6 часов</li>
+                      <li>Использовать чистую посуду для приготовления</li>
+                    </ul>
+                  </div>
+                  <div class="tip-section">
+                    <h4>🔄 Переход между рационами</h4>
+                    <ul>
+                      <li>Изменять состав корма постепенно в течение 5-7 дней</li>
+                      <li>При переходе на яичный корм начинать с небольших порций</li>
+                      <li>Следить за реакцией птиц на новые ингредиенты</li>
+                      <li>В период размножения увеличивать порции постепенно</li>
+                    </ul>
+                  </div>
+                  <div class="tip-section">
+                    <h4>⚠️ Важные предупреждения</h4>
+                    <ul>
+                      <li>Никогда не давать сырые яйца - только варёные вкрутую</li>
+                      <li>Избегать добавления соли, сахара и специй</li>
+                      <li>Не использовать испорченные или старые продукты</li>
+                      <li>При появлении диареи временно исключить мягкий корм</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <article class="card transition-scheme-card">
+            <div class="card-header">
+              <h3>📈 Схема перехода между рационами по сезонам</h3>
+            </div>
+            <div class="card-body">
+              <div class="transition-timeline">
+                <div class="timeline-item">
+                  <div class="timeline-marker">🍂</div>
+                  <div class="timeline-content">
+                    <h4>Сентябрь - Январь (Период отдыха)</h4>
+                    <p>Яичная смесь 1-2 раза в неделю, акцент на зерновые смеси</p>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-marker">🌸</div>
+                  <div class="timeline-content">
+                    <h4>Февраль - Март (Подготовка к размножению)</h4>
+                    <p>Увеличение яичного корма до 3 раз в неделю, добавление витаминов</p>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-marker">🌱</div>
+                  <div class="timeline-content">
+                    <h4>Апрель - Июль (Размножение)</h4>
+                    <p>Ежедневное кормление яичной смесью, 2-3 раза в день при выкармливании</p>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-marker">🍃</div>
+                  <div class="timeline-content">
+                    <h4>Август (Линька)</h4>
+                    <p>Постепенное снижение яичного корма, поддержка витаминами группы B</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>© 2025 Календарь кормления канареек. Рекомендации составлены на основе научных данных.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
